@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App (28/2/2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-blue-500 min-h-screen flex items-center justify-center">
+
+    <section class="bg-white max-h-300 max-w-500 rounded-xl shadow-lg p-6">
+
+        <!-- Welcome / Start Screen -->
+        <div id="startScreen" class="text-center">
+            <h1 class="text-3xl font-bold mb-2 text-blue-600">Quiz App</h1>
+            <p class="text-slate-600 text-lg font-semibold">Here is a Quiz App with Timer</p>
+            <div class="text-left max-w-md">
+                <p class=" text-blue-900 underline underline-offset-4 text-lg my-4">
+                    Info / Rules:
+                </p>
+                <p class=" text-gray-700 text-sm mt-1 ps-10">
+                    -> “You have 15 seconds per question”
+                </p>
+                <p class=" text-gray-700 text-sm mt-1 ps-10">
+                    -> “Once you select an answer, it will be locked in.”
+                </p>
+                <p class=" text-gray-700 text-sm mt-1 ps-10">
+                    ->“ If no answer is selected within 15 seconds, the question is marked incorrect, and the app
+                    proceeds
+                    to the next question automatically.”
+                </p>
+            </div>
+            <button onclick="startQuiz()" class="bg-blue-600 text-white px-6 py-2 rounded focus:bg-blue-500 mt-6">
+                Start Quiz
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="hidden">
+            <div class="flex justify-between items-center mb-4 pb-5 border-b border-gray-500 font-bold">
+                <h3 class="text-xl">Awesome Quiz Application</h3>
+                <span id="timer" class="text-red-600 font-semibold"></span>
+            </div>
+
+            <h2 id="questionText" class="text-2xl font-bold mb-6"></h2>
+            <div id="options" class="space-y-2"></div>
+
+            <div class="flex justify-between items-center border-t border-gray-500 mt-6">
+                <span id="questionCount" class="font-semibold"></span>
+                <button onclick="nextQuestion()"
+                    class="mt-4 w-fit px-5 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                    Next Que
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="hidden text-center ">
+            <h2 class="text-2xl font-bold text-green-600 mb-4">Quiz Completed</h2>
+            <p id="scoreText" class="text-lg mb-6"></p>
+            <button onclick="restartQuiz()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                Restart Quiz
+            </button>
+        </div>
+
+    </section>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
